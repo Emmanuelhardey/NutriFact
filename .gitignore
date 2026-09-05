@@ -1,0 +1,12 @@
+# Python environment & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.venv/
+venv/
+env/
+
+# Vector stores & local checkpoints
+faiss_index/
+.ipynb_checkpoints/
