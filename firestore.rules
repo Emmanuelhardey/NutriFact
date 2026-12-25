@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /posts/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['author','avatar','role','content','tips','progressGrams','likes','timestamp'])
+        && request.resource.data.author is string && request.resource.data.author.size() <= 60
+        && request.resource.data.avatar is string && request.resource.data.avatar.size() <= 10
+        && request.resource.data.role == 'Community Member'
+        && request.resource.data.content is string
+        && request.resource.data.content.size() > 0 && request.resource.data.content.size() <= 500
+        && request.resource.data.tips is list && request.resource.data.tips.size() <= 5
+        && request.resource.data.progressGrams is number
+        && request.resource.data.likes == 0
+        && request.resource.data.timestamp == request.time;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+        && request.resource.data.likes == resource.data.likes + 1;
+      allow delete: if false;
+    }
+  }
+}

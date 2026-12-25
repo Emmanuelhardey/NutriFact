@@ -1,12 +1,9 @@
-# Python environment & cache
-__pycache__/
-*.py[cod]
-*$py.class
-*.env
-.venv/
-venv/
-env/
-
-# Vector stores & local checkpoints
-faiss_index/
-.ipynb_checkpoints/
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.firebase/
